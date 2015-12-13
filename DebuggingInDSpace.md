@@ -1,3 +1,5 @@
+How to turn on SRW/U debugging in the DSpace environment.
+
 # <a name="Introduction"></a>Introduction[](#Introduction)
 
 Normally, a webapp can define its own debugging environment. That's what I do for SRW. In the SRW/WEB-INF/classes directory is a log4.properties file that defines the logging characteristics for the service. Unfortunately, when I create a DSpace Context object to communicate with the DSpace framework, it re-initializes the log4j environment using the DSpace log4j.properties file and turns off all my traces.
