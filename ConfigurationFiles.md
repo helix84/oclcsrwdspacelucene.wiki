@@ -43,11 +43,11 @@ Configuration information becomes necessary if those Lucene indexes need to be s
 
 To specify the mapping of the old index name to the new one, add a line to the configuration file of the form:
 
-**indexSynonym.<tt><newName></tt>=<tt><oldName></tt>**
+**``indexSynonym.<newName>=<oldName>``**
 
 An example would be:
 
-**indexSynonym.dc.creator=author**
+**``indexSynonym.dc.creator=author``**
 
 Add a separate line for each index mapping.
 
@@ -79,7 +79,8 @@ Associated with each schema is the mechanism for producing the schema, the URI i
 
 For DSpace, the internal format is Dublin Core, so the mechanism to produce Dublin Core is specified as "default". Any other transformation is accomplished through the use of an XSL transformation and the name of the .xsl file must be provided. A line should be provided that begins with the short schema name, followed by an equals-sign and the name of the XSLT file (or "default"). For example:
 
-***   dc=default*   marcxml=<tt>DcToMarcXml.xsl</tt>**
+* **dc=default**
+* **marcxml=DcToMarcXml.xsl**
 
 The SRW server assumes that the XSL file specification is the complete pathname of the file. If it isn't, then the server looks for that file, first in the db.home directory and then in the SRW.Home directory.
 
@@ -87,4 +88,6 @@ At present, there are no XSLT files for transforming DSpace Dublin Core records 
 
 The identifier is specified on a line that begins with the short schema name, followed by ".identifier". Similarly, the location is specified by the short schema name followed by ".location" and the full name is specified by the short schema name followed by ".title". For example:
 
-***   dc.identifier=info:srw/schema/1/dc-v1.1*   dc.location=[http://www.loc.gov/zing/srw/dc-schema.xsd](/web/20111020004339/http://www.loc.gov/zing/srw/dc-schema.xsd)*   dc.title=dc: Dublin Core Elements**
+* **dc.identifier=info:srw/schema/1/dc-v1.1**
+* **dc.location=http://www.loc.gov/zing/srw/dc-schema.xsd**
+* **dc.title=dc: Dublin Core Elements**
