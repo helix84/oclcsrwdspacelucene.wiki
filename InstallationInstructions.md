@@ -10,27 +10,27 @@ This should describe how to install SRW on your server and how to hook it up to 
 
 1a: in a safe directory:
 
-<pre class="prettyprint"><span class="pln">svn checkout http</span><span class="pun">:</span><span class="com">//oclcsrw.googlecode.com/svn/trunk/ oclcsrw-read-only</span><span class="pln">  
-cd oclcsrw</span><span class="pun">-</span><span class="pln">read</span><span class="pun">-</span><span class="pln">only  
-ant</span></pre>
+    git clone https://github.com/OCLC-Research/oclcsrw.git oclcsrw-read-only
+    cd oclcsrw-read-only
+    ant
 
-1b: copy the SRW server to your <tt><tomcat></tt>/webapps directory  
+1b: copy the SRW server to your ``<tomcat>/webapps`` directory  
 
 e.g.
 
-<pre class="prettyprint"><span class="pln">cp dist</span><span class="pun">/</span><span class="pln">SRW</span><span class="pun">.</span><span class="pln">war</span> <span class="pun">/</span><span class="kwd">var</span><span class="pun">/</span><span class="pln">lib</span><span class="pun">/</span><span class="pln">tomcat6</span><span class="pun">/</span><span class="pln">webapps</span></pre>
+    cp dist/SRW.war /var/lib/tomcat8/webapps
 
 1c: restart the tomcat server  
 
-e.g. (from the tomcat6 documentation)
+e.g. (from the tomcat8 documentation)
 
-<pre class="prettyprint"><span class="pln">sudo</span> <span class="pun">/</span><span class="pln">etc</span><span class="pun">/</span><span class="pln">init</span><span class="pun">.</span><span class="pln">d</span><span class="pun">/</span><span class="pln">tomcat6 restart</span></pre>
+    sudo /etc/init.d/tomcat6 restart
 
 1d: test the SRW server from your browser (you may have to substitute another host and port in the example)  
 
 e.g.
 
-<pre class="prettyprint"><span class="pln">http</span><span class="pun">:</span><span class="com">//localhost:8080/SRW/search/test</span></pre>
+    http://localhost:8080/SRW/search/test
 
 That should bring up a simple search screen and any searches should return the same simple document.
 
@@ -38,41 +38,41 @@ That should bring up a simple search screen and any searches should return the s
 
 2a: in the same safe directory:
 
-<pre class="prettyprint"><span class="pln">svn checkout http</span><span class="pun">:</span><span class="com">//oclcsrwdspacelucene.googlecode.com/svn/trunk/ oclcsrwdspacelucene-read-only</span><span class="pln">  
-cd oclcsrwdspacelucene</span><span class="pun">-</span><span class="pln">read</span><span class="pun">-</span><span class="pln">only  
-ant</span></pre>
+    git clone https://github.com/OCLC-Research/oclcsrwdspacelucene.git oclcsrwdspacelucene-read-only
+    cd oclcsrwdspacelucene-read-only
+    ant
 
 2b: copy the DSpace interface code to the SRW webapp  
 
 e.g.
 
-<pre class="prettyprint"><span class="pln">cp dist</span><span class="pun">/</span><span class="typ">SRWDSpaceLucene</span><span class="pun">.</span><span class="pln">jar</span> <span class="pun">/</span><span class="kwd">var</span><span class="pun">/</span><span class="pln">lib</span><span class="pun">/</span><span class="pln">tomcat6</span><span class="pun">/</span><span class="pln">webapps</span><span class="pun">/</span><span class="pln">SRW</span><span class="pun">/</span><span class="pln">WEB</span><span class="pun">-</span><span class="pln">INF</span><span class="pun">/</span><span class="pln">lib</span></pre>
+    cp dist/SRWDSpaceLucene.jar /var/lib/tomcat6/webapps/SRW/WEB-INF/lib
 
 2c: copy the DSpace executable jars to the SRW webapp (I have no idea which of those is actually necessary, so I just copy them all)  
 
 e.g.
 
-<pre class="prettyprint"><span class="pln">cp</span> <span class="pun">/</span><span class="pln">dspace</span><span class="pun">/</span><span class="pln">lib</span><span class="com">/* /var/lib/tomcat6/webapps/SRW/WEB-INF/lib</span></pre>
+    cp /dspace/lib/* /var/lib/tomcat8/webapps/SRW/WEB-INF/lib
 
 ## <a name="Step_3:_Copy_and_edit_configuration_files"></a>Step 3: Copy and edit configuration files[](#Step_3:_Copy_and_edit_configuration_files)
 
 3a: edit SRWServer.props to expose the DSpace database
 
-<pre class="prettyprint"><span class="pln">vi</span> <span class="pun">/</span><span class="kwd">var</span><span class="pun">/</span><span class="pln">lib</span><span class="pun">/</span><span class="pln">tomcat6</span><span class="pun">/</span><span class="pln">webapps</span><span class="pun">/</span><span class="pln">SRW</span><span class="pun">/</span><span class="pln">WEB</span><span class="pun">-</span><span class="pln">INF</span><span class="pun">/</span><span class="pln">classes</span><span class="pun">/</span><span class="typ">SRWServer</span><span class="pun">.</span><span class="pln">props  
-</span><span class="com"># find the group of three lines that begin '#db.DSpace'</span><span class="pln">  
-</span><span class="com"># remove the leading '#' to un-comment them</span><span class="pln">  
-</span><span class="com"># change the home directory from "d:/dspace/" to the path to your DSpace directory</span><span class="pln">  
-</span><span class="com"># (it should have the config directory in it)</span></pre>
+    vi /var/lib/tomcat6/webapps/SRW/WEB-INF/classes/SRWServer.props  
+    # find the group of three lines that begin '#db.DSpace'  
+    # remove the leading '#' to un-comment them  
+    # change the home directory from "d:/dspace/" to the path to your DSpace directory  
+    # (it should have the config directory in it)
 
 3b: copy the DSpace.SRWDatabase.props from the oclcsrwdspacelucene-read-only to your dspace/config directory  
 
 e.g.
 
-<pre class="prettyprint"><span class="pln">cp conf</span><span class="pun">/</span><span class="typ">DSpace</span><span class="pun">.</span><span class="typ">SRWDatabase</span><span class="pun">.</span><span class="pln">props</span> <span class="pun">/</span><span class="pln">dspace</span><span class="pun">/</span><span class="pln">config</span></pre>
+    cp conf/DSpace.SRWDatabase.props /dspace/config
 
 ## <a name="Step_4:_Bounce_your_tomcat_and_test_your_DSpace_database"></a>Step 4: Bounce your tomcat and test your DSpace database[](#Step_4:_Bounce_your_tomcat_and_test_your_DSpace_database)
 
-<pre class="prettyprint"><span class="pln">sudo</span> <span class="pun">/</span><span class="pln">etc</span><span class="pun">/</span><span class="pln">init</span><span class="pun">.</span><span class="pln">d</span><span class="pun">/</span><span class="pln">tomcat6 restart  
-http</span><span class="pun">:</span><span class="com">//localhost:8080/SRW/search/DSpace</span></pre>
+    sudo /etc/init.d/tomcat8 restart  
+    http://localhost:8080/SRW/search/DSpace
 
 You should see a search interface with a number of indexes exposed. Search away.
