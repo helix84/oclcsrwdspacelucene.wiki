@@ -1,1 +1,3 @@
-Welcome to the oclcsrwdspacelucene wiki!
+* [InstallationInstructions](https://github.com/helix84/oclcsrwdspacelucene/wiki/InstallationInstructions)	How to install SRW for DSpace.
+* [DebuggingInDSpace](https://github.com/helix84/oclcsrwdspacelucene/wiki/DebuggingInDSpace)	How to turn on SRW/U debugging in the DSpace environment.
+* [ConfigurationFiles](https://github.com/helix84/oclcsrwdspacelucene/wiki/ConfigurationFiles)	SRW/SRU DSpace Configuration
